@@ -1,0 +1,254 @@
+Boa — isto já dá para tirar conclusões interessantes 👇
+
+🧠 📊 Leitura do teu resultado
+🔴 1. Resultado final
+
+P2 venceu em 32 jogadas
+
+✔️ Normal (como expliquei antes)
+✔️ Não indica problema direto
+
+📉 2. Métricas principais
+
+Vamos ao que realmente importa:
+
+📊 Vitórias
+P1: 7
+P2: 13
+
+👉 ligeira vantagem de P2
+👉 mas amostra muito pequena (20 jogos no resumo)
+
+📈 Q-table size
+
+233.979 estados
+
+👉 isto é MUITO importante
+
+✔️ significa que o agente está a explorar bastante
+❌ mas também mostra o problema do tabular:
+
+explosão de estados
+📉 Epsilon
+
+0.135
+
+👉 ainda há exploração
+👉 mas já começa a estabilizar
+
+✔️ bom sinal
+
+📊 Recompensa média
+
+~4.28
+
+👉 está positiva → bom
+👉 significa que:
+
+captura peças
+promove damas
+ganha alguns jogos
+
+✔️ agente não está perdido
+
+📊 Média de jogadas
+
+~53 jogadas
+
+👉 relativamente alto
+👉 indica:
+
+jogos longos
+pouca agressividade
+estratégia ainda fraca
+📉 3. Gráfico (muito importante)
+🔴 Linha vermelha (jogadas)
+bastante instável
+não desce claramente
+
+👉 significa:
+❌ o agente ainda não está a aprender estratégias eficientes
+
+🟣 Recompensa média
+ligeiramente estável
+não cresce muito
+
+👉 significa:
+❌ aprendizagem limitada
+
+🚨 Diagnóstico geral
+⚠️ Estado atual do agente:
+
+👉 está a aprender… mas muito lentamente e de forma limitada
+
+❗ Problema principal
+
+Este é o ponto crítico:
+
+Q-learning tabular NÃO escala para Damas
+
+👉 o agente:
+
+memoriza estados
+não aprende padrões
+não generaliza
+🧠 Tradução simples
+
+O teu agente neste momento:
+
+sabe jogar um pouco ✔️
+mas não está a ficar “inteligente” ❌
+📊 Classificação honesta
+Aspeto	Estado
+Aprendizagem básica	✅ OK
+Estratégia	❌ Fraca
+Estabilidade	⚠️ Média
+Escalabilidade	❌ Limitada
+🚀 O que isto prova (muito importante)
+
+👉 O teu experimento funcionou perfeitamente como:
+
+✔️ prova de conceito de RL
+✔️ compreensão do processo
+✔️ base para evolução
+
+Excelente pergunta — isto já é nível mais avançado de RL 👏
+(e a resposta vai ajudar-te MUITO a estruturar o próximo passo)
+
+🎯 Resposta curta
+
+👉 Não — esse código NÃO faz transição entre value learning e policy learning
+
+👉 Ele faz apenas:
+
+Q-learning (value-based learning)
+🧠 Vamos desmontar isto com clareza
+📦 O que o teu código faz
+
+No checkers_selfplay_visual_rl.py:
+
+👉 o agente aprende:
+
+Q(s, a) = valor esperado da ação
+
+E depois decide:
+
+π(s) = argmax Q(s, a)
+💡 Isto significa:
+
+👉 A política (policy) é derivada dos valores
+
+Não é aprendida diretamente.
+
+⚖️ Value Learning vs Policy Learning
+🔵 Value-based (o teu caso)
+
+Aprendes:
+
+"quão boa é cada ação"
+
+Depois:
+
+escolhes a melhor
+
+👉 Exemplos:
+
+Q-learning ✔️ (o teu)
+DQN ✔️
+🟢 Policy-based
+
+Aprendes diretamente:
+
+π(a|s) = probabilidade de escolher ação
+
+👉 Exemplos:
+
+REINFORCE
+PPO
+Actor-Critic
+🔥 O ponto chave
+
+👉 O teu código NÃO faz isto:
+
+"vou começar com value e depois passar para policy"
+
+Isso seria:
+
+Actor-Critic
+ou métodos híbridos
+🧠 Então a tua pergunta faz sentido?
+
+👉 SIM — e é uma pergunta muito boa
+
+Mas:
+
+👉 não se aplica diretamente a este código
+
+Porque:
+
+ele é puramente value-based
+⚠️ Onde pode surgir confusão
+
+Quando vês isto:
+
+ε-greedy policy
+
+Parece “policy learning”… mas não é.
+
+👉 É só:
+
+uma estratégia de exploração
+não uma política aprendida
+🧠 Visual mental
+O teu código:
+Estado → Q-table → escolher melhor ação
+Policy learning seria:
+Estado → rede → probabilidades de ações
+🚀 E em Damas?
+✔️ Q-learning / DQN
+funciona como base
+mais simples
+bom para começar
+🔥 Policy learning (melhor a longo prazo)
+aprende estratégias mais subtis
+melhor para jogos complexos
+usado em:
+AlphaZero
+sistemas avançados
+🧠 Evolução natural do teu projeto
+
+Tu estás exatamente aqui:
+
+Q-learning → DQN → (próximo passo) Actor-Critic
+🔥 O mais importante
+
+👉 O teu código atual:
+
+✔️ aprende valores
+✔️ deriva política
+❌ não aprende política diretamente
+
+🎯 Resumo final
+Não há transição
+Não há mistura
+Não há policy learning
+
+👉 É 100%:
+
+value-based learning
+🚀 Próximo salto (muito interessante)
+
+Se quiseres dar um salto de nível:
+
+👉 posso transformar o teu sistema em:
+
+🔥 Actor-Critic (DQN + Policy)
+
+ou
+
+🔥 PPO simplificado
+
+Isso já entra no território de:
+
+AlphaZero-lite
+RL moderno
